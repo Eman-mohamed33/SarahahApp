@@ -1,0 +1,35 @@
+import mongoose, { Mongoose, Schema } from "mongoose";
+const messageSchema = new Schema({
+    content: {
+        type: String,
+        min: 2,
+        max: 200000,
+        required: function () {
+            return this.attachments?.length ? false : true;
+        }
+    },
+    attachments: [{ secure_url: String, public_id: String }],
+    receiverId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User",
+        required: true
+    },
+    senderId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User",
+    },
+    deletedAt: Date,
+    deletedBy: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User"
+    },
+    restoredAt: Date,
+    restoredBy: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User"
+    },
+}, {
+    timestamps: true
+});
+
+export const MessageModel = mongoose.models.Message || mongoose.model("Message", messageSchema);
