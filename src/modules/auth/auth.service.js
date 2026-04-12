@@ -46,7 +46,7 @@ export const signup = asyncHandler(async (req, res, next) => {
 
 export const confirmEmail = asyncHandler(async (req, res, next) => {
     const { email, otp } = req.body;
-    // console.log({ email, otp });
+    
     const user = await DBService.findOne({
         model: UserModel, filter: {
             email,
@@ -312,4 +312,5 @@ export const loginWithGmail = asyncHandler(async (req, res, next) => {
     return successResponse({ res, data: { access_token, refresh_token } });
     
 });
+
 

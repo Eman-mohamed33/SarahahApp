@@ -9,6 +9,7 @@ import { TokenModel } from "../../models/Token.model.js";
 export const signatureTypeEnum = { system: "System", bearer: "Bearer" };
 export const tokenTypeEnum = { access: "access", refresh: "refresh" };
 export const logoutEnum = { logoutFromAllDevices: "logoutFromAllDevices", logout: "logout", stayLoggedIn: "stayLoggedIn" };
+
 export const generateToken = async ({ payLoad = {}, signature = process.env.ACCESS_TOKEN_SIGNATURE,
     options = { expiresIn: Number(process.env.ACCESS_TOKEN_EXPIRES_IN) } } = {}) => {
     return jwt.sign(payLoad, signature, options);

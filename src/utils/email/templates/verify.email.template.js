@@ -1,89 +1,72 @@
 
-export const verifyEmailTemplate = ({ otp, title = "Email Confirmation" } = {}) => {
+export const verifyEmailTemplate = ({ otp, title = "Email Confirmation", userName } = {}) => {
     return `<!DOCTYPE html>
-                <html>
-                <head>
-                    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"></head>
-                <style type="text/css">
-                body{background-color: #88BDBF;margin: 0px;}
-                </style>
-                <body style="margin:0px;"> 
-                <table border="0" width="50%" style="margin:auto;padding:30px;background-color: #F3F3F3;border:1px solid #630E2B;">
-                <tr>
-                <td>
-                <table border="0" width="100%">
-                <tr>
-                <td>
-                <h1>
-                    <img width="100px" src="https://res.cloudinary.com/ddajommsw/image/upload/v1670702280/Group_35052_icaysu.png"/>
-                </h1>
-                </td>
-                <td>
-                <p style="text-align: right;"><a href="http://localhost:4200/#/" target="_blank" style="text-decoration: none;">View In Website</a></p>
-                </td>
-                </tr>
-                </table>
-                </td>
-                </tr>
-                <tr>
-                <td>
-                <table border="0" cellpadding="0" cellspacing="0" style="text-align:center;width:100%;background-color: #fff;">
-                <tr>
-                <td style="background-color:#630E2B;height:100px;font-size:50px;color:#fff;">
-                <img width="50px" height="50px" src="https://res.cloudinary.com/ddajommsw/image/upload/v1670703716/Screenshot_1100_yne3vo.png">
-                </td>
-                </tr>
-                <tr>
-                <td>
-                <h1 style="padding-top:25px; color:#630E2B">${title}</h1>
-                </td>
-                </tr>
-                <tr>
-                <td>
-                <p style="padding:0px 100px;">
-                </p>
-                </td>
-                </tr>
-                <tr>
-                <td>
-                <h2 style="margin:10px 0px 30px 0px;border-radius:4px;padding:10px 20px;border: 0;color:#fff;background-color:#630E2B; ">${otp}</h2>
-                </td>
-                </tr>
-                </table>
-                </td>
-                </tr>
-                <tr>
-                <td>
-                <table border="0" width="100%" style="border-radius: 5px;text-align: center;">
-                <tr>
-                <td>
-                <h3 style="margin-top:10px; color:#000">Stay in touch</h3>
-                </td>
-                </tr>
-                <tr>
-                <td>
-                <div style="margin-top:20px;">
+<html lang="en">
 
-                <a href="${process.env.facebookLink}" style="text-decoration: none;"><span class="twit" style="padding:10px 9px;color:#fff;border-radius:50%;">
-                <img src="https://res.cloudinary.com/ddajommsw/image/upload/v1670703402/Group35062_erj5dx.png" width="50px" hight="50px"></span></a>
-                
-                <a href="${process.env.instegram}" style="text-decoration: none;"><span class="twit" style="padding:10px 9px;color:#fff;border-radius:50%;">
-                <img src="https://res.cloudinary.com/ddajommsw/image/upload/v1670703402/Group35063_zottpo.png" width="50px" hight="50px"></span>
-                </a>
-                
-                <a href="${process.env.twitterLink}" style="text-decoration: none;"><span class="twit" style="padding:10px 9px;;color:#fff;border-radius:50%;">
-                <img src="https://res.cloudinary.com/ddajommsw/image/upload/v1670703402/Group_35064_i8qtfd.png" width="50px" hight="50px"></span>
-                </a>
+<head>
+    <meta charset="UTF-8">
+    <title>Email Confirmation</title>
+</head>
 
-                </div>
-                </td>
-                </tr>
+<body style="margin:0;padding:0;background:#f4f4f4;font-family:Arial, Helvetica, sans-serif;">
+    <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%"
+        style="background:#f4f4f4;padding:20px 0;">
+        <tr>
+            <td align="center">
+                <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="600"
+                    style="background:#FFFFFF;border-radius:8px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+
+                    <!-- Check Icon -->
+                    <tr>
+                        <td style="padding:15px;text-align:center;background:#fff;">
+                            <img src="https://img.icons8.com/color/96/000000/verified-account.png" alt="Check Icon"
+                                style="display:block;border:0;max-width:70px;margin:0 auto;">
+                        </td>
+                    </tr>
+
+                    <!-- Header (Thinner) -->
+                    <tr>
+                        <td style="padding:10px 20px;text-align:center;background:#9e2442;">
+                            <h2 style="margin:0;font-size:20px;color:#fff;font-family:Arial, Helvetica, sans-serif;">
+                                Welcome to Saraha App 🎭
+                            </h2>
+                        </td>
+                    </tr>
+
+                    <!-- Content -->
+                    <tr>
+                        <td style="padding:35px 20px;text-align:center;">
+                            <h1 style="margin:0;font-size:26px;color:#333;">${title}</h1>
+                            <p style="margin:16px 0;color:#555;font-size:15px;">
+                                Hi <strong>${userName}</strong>, please confirm your email to complete your
+                                registration.<br>
+                                Use the OTP below:
+                            </p>
+
+                            <!-- OTP Box -->
+                            <div style="margin:25px 0;">
+                                <span style="background:#9e2442;color:#fff;font-size:22px;letter-spacing:4px;padding:12px 28px;
+                border-radius:6px;display:inline-block;font-weight:bold;">
+                                    ${otp}
+                                </span>
+                            </div>
+
+                            <!-- OTP Info -->
+                            <p style="margin:12px 0 0 0;color:#888;font-size:13px;line-height:1.5;">
+                                ⏳ This OTP is valid for <strong>2 minutes</strong> only.<br>
+                                ⚠️ You have <strong>5 attempts</strong> to enter the correct code.<br>
+                                🚫 After that, your account will be temporarily blocked.
+                            </p>
+                        </td>
+                    </tr>
+
                 </table>
-                </td>
-                </tr>
-                </table>
-                </body>
-                </html>`
+            </td>
+        </tr>
+    </table>
+</body>
+
+</html>`
 };
 
 

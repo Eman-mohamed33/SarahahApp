@@ -1,5 +1,5 @@
 import multer from "multer";
-import { resizeImage } from "./image.size.js";
+
 
 export const fileValidation = {
     image: ['image/jpeg', 'image/png', 'image/gif','application/octet-stream'],

@@ -22,6 +22,7 @@ async function bootstrap() {
     app.use(cors());
 
     app.use(helmet());
+    app.use(morgan('dev'));
 
    // Rate Limit
     const limiter = rateLimit({

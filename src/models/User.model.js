@@ -1,4 +1,4 @@
-import mongoose, { Types } from "mongoose";
+import mongoose from "mongoose";
 
 export let genderEnum = { male: "male", female: "female" };
 export let roleEnum = { user: "User", admin: "Admin" };
